@@ -28,9 +28,6 @@ export const IMMICH_STYLE = `
   :host { --im-paper: var(--card-background-color, #fff); --im-paper-line: color-mix(in srgb, var(--primary-text-color) 22%, transparent);
           --im-photo-bg: color-mix(in srgb, var(--primary-text-color) 6%, var(--card-background-color, #fff)); }
   svg .off { filter: grayscale(1); opacity: .6; }
-  .type-icon .im-brand { position: absolute; right: -3px; bottom: -3px; width: 18px; height: 18px; border-radius: 50%; background: #fff;
-          display: grid; place-items: center; box-shadow: 0 0 0 1px rgba(0,0,0,.08); }
-  .type-icon .im-brand svg { width: 12px; height: 12px; }
   .big b { letter-spacing: -.01em; }
   /* The disk bar: photos, videos and the rest of the used space, then the free space. */
   .bar { position: relative; display: flex; height: 10px; border-radius: 5px; overflow: hidden; background: color-mix(in srgb, var(--primary-text-color) 10%, transparent); }
