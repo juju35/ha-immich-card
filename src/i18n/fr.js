@@ -7,7 +7,7 @@ export default {
   st_offline: "Hors ligne",
   update_to: "{version} disponible",
   unreachable: "Serveur injoignable",
-  n_items: "{n} souvenirs",
+  n_items: "{n} photos et vidéos",
   memories: "photos et vidéos",
   n_photos: "{n} photos",
   n_videos: "{n} vidéos",

@@ -7,7 +7,7 @@ export default {
   st_offline: "Bezsaistē",
   update_to: "Pieejama {version}",
   unreachable: "Serveris nav sasniedzams",
-  n_items: "Atmiņas: {n}",
+  n_items: "{n} fotoattēli un video",
   memories: "fotoattēli un video",
   n_photos: "Fotoattēli: {n}",
   n_videos: "Video: {n}",

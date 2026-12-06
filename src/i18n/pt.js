@@ -7,7 +7,7 @@ export default {
   st_offline: "Offline",
   update_to: "{version} disponível",
   unreachable: "Servidor inacessível",
-  n_items: "{n} memórias",
+  n_items: "{n} fotografias e vídeos",
   memories: "fotografias e vídeos",
   n_photos: "{n} fotografias",
   n_videos: "{n} vídeos",

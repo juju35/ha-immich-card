@@ -24,31 +24,49 @@ export const findParts = (hass, list) => {
   return parts;
 };
 
+// The devices of the Immich integration, one per server: the integration adds an entry (and a device) per user
+// account, so two accounts on the same server share its address and only the first device is kept.
+export const imServerDevices = (hass, devices = byDevice(hass)) => {
+  const out = [];
+  const seen = new Set();
+  const addresses = new Set();
+  for (const e of Object.values(hass.entities || {})) {
+    if (e.platform !== PLATFORM || !e.device_id || seen.has(e.device_id)) continue;
+    seen.add(e.device_id);
+    const d = hass.devices?.[e.device_id];
+    const address = String(d?.configuration_url || "").replace(/\/+$/, "").toLowerCase();
+    if (address && addresses.has(address)) continue;
+    if (address) addresses.add(address);
+    out.push({ device_id: e.device_id, d, list: (devices.get(e.device_id) || []).filter((x) => x.platform === PLATFORM) });
+  }
+  return out;
+};
+
 // The Immich servers: one per device of the integration, in the order of the registry, and the one `server` names
 // (its device name or id) first. `entities` (a map of part → entity id) replaces or completes what was found, and
 // makes a server of its own when no device is found.
 export const _cache = new WeakMap();
 export const resolve = (hass, config) => {
   const key = JSON.stringify([config.server || "", config.entities || {}]);
-  const cached = _cache.get(hass.entities)?.get(key);
+  // The cache follows both registries: a renamed device or a new address is seen at once.
+  let slot = _cache.get(hass.entities);
+  if (!slot || slot.devices !== hass.devices) {
+    slot = { devices: hass.devices, map: new Map() };
+    _cache.set(hass.entities, slot);
+  }
+  const cached = slot.map.get(key);
   if (cached) return cached;
   const devices = byDevice(hass);
   const servers = [];
-  const seen = new Set();
-  for (const e of Object.values(hass.entities || {})) {
-    if (e.platform !== PLATFORM || !e.device_id || seen.has(e.device_id)) continue;
-    seen.add(e.device_id);
-    const d = hass.devices?.[e.device_id];
-    const list = (devices.get(e.device_id) || []).filter((x) => x.platform === PLATFORM);
-    servers.push({ id: e.device_id, name: devName(d) || "Immich", url: d?.configuration_url || "", version: d?.sw_version || "", parts: findParts(hass, list) });
+  for (const { device_id, d, list } of imServerDevices(hass, devices)) {
+    servers.push({ id: device_id, name: devName(d) || "Immich", url: d?.configuration_url || "", version: d?.sw_version || "", parts: findParts(hass, list) });
   }
   const want = String(config.server || "").toLowerCase();
   let picked = want ? servers.find((s) => s.id === config.server || s.name.toLowerCase() === want) : servers[0];
   const own = Object.fromEntries(Object.entries(config.entities || {}).filter(([k, v]) => (k in PART_KEYS || k === "update") && typeof v === "string" && v));
   if (Object.keys(own).length) picked = { id: picked?.id || "custom", name: picked?.name || "Immich", url: picked?.url || "", version: picked?.version || "", parts: { ...(picked?.parts || {}), ...own } };
   const out = picked || null;
-  if (!_cache.has(hass.entities)) _cache.set(hass.entities, new Map());
-  _cache.get(hass.entities).set(key, out);
+  slot.map.set(key, out);
   return out;
 };
 
@@ -60,7 +78,8 @@ const bytes = (s) => (valid(s) ? toBytes(s.state, s.attributes?.unit_of_measurem
 
 // The server now: counts, disk, version and status. Status: offline (no sensor answers), full (disk use at the
 // critical level), high (at the warning level), update (a new version waits), ok.
-export const serverState = (hass, srv, { warning = DISK_WARNING, critical = DISK_CRITICAL } = {}) => {
+export const serverState = (hass, srv, { warning = DISK_WARNING, critical: crit = DISK_CRITICAL } = {}) => {
+  const critical = Math.max(crit, warning);
   const st = (part) => (srv.parts[part] ? hass.states[srv.parts[part]] : undefined);
   const photos = num(st("photos"));
   const videos = num(st("videos"));
@@ -71,7 +90,7 @@ export const serverState = (hass, srv, { warning = DISK_WARNING, critical = DISK
   if (avail === null && size !== null && used !== null) avail = Math.max(0, size - used);
   if (size === null && used !== null && avail !== null) size = used + avail;
   let usage = num(st("usage"));
-  if (usage === null && size) usage = (used / size) * 100;
+  if (usage === null && size && used !== null) usage = (used / size) * 100;
   const byPhotos = bytes(st("by_photos"));
   const byVideos = bytes(st("by_videos"));
   const up = srv.parts.update ? hass.states[srv.parts.update] : undefined;

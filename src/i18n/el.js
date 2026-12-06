@@ -7,7 +7,7 @@ export default {
   st_offline: "Εκτός σύνδεσης",
   update_to: "Διαθέσιμη η {version}",
   unreachable: "Ο διακομιστής δεν είναι προσβάσιμος",
-  n_items: "{n} αναμνήσεις",
+  n_items: "{n} φωτογραφίες και βίντεο",
   memories: "φωτογραφίες και βίντεο",
   n_photos: "{n} φωτογραφίες",
   n_videos: "{n} βίντεο",

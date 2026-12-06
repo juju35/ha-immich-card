@@ -7,7 +7,7 @@ export default {
   st_offline: "Не в сети",
   update_to: "Доступна {version}",
   unreachable: "Сервер недоступен",
-  n_items: "Воспоминаний: {n}",
+  n_items: "{n} фото и видео",
   memories: "фото и видео",
   n_photos: "Фото: {n}",
   n_videos: "Видео: {n}",

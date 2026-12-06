@@ -7,9 +7,12 @@ import { BASE_STYLE, MINI_STYLE } from "./styles.js";
 import { CardBase, withMini } from "./card-base.js";
 import { CLS, fmtCount, fmtSize, resolve, serverState } from "./discovery.js";
 import { IMMICH_STYLE, art } from "./styles-2.js";
-import { IM_BANNER_STYLE, imIsNight, imSceneSvg } from "./illustrated-header.js";
+import { IM_BANNER_STYLE, IM_PETALS, imIsNight, imSceneSvg } from "./illustrated-header.js";
 
 export let imUid = 0;
+// The Immich logo, in its colors, as a small white badge on the header icon (the brand of the integration).
+export const imBrandBadge = () =>
+  `<span class="im-brand" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false">${IM_PETALS.map(([d, c]) => `<path d="${d}" fill="${c}"/>`).join("")}</svg></span>`;
 // Only web addresses become links: an http(s) URL from the configuration, the device or the update entity.
 export const imSafeUrl = (u) => (/^https?:\/\//i.test(String(u || "")) ? String(u) : "");
 
@@ -87,13 +90,13 @@ export class ImmichCard extends CardBase {
     const url = imSafeUrl(c.url || m.url);
     const iconAttrs = url ? ` role="button" tabindex="0" data-action="open" title="${esc(this._t("open_web"))}" aria-label="${esc(this._t("open_web"))}"` : "";
     if (c.illustration === false) {
-      const head = this._header({ icon: ICONS.immich, cls, title, sub, chip });
+      const head = this._header({ icon: ICONS.photos, cls, title, sub, chip }).replace(/(<div class="type-icon[^>]*>[\s\S]*?<\/svg>)/, `$1${imBrandBadge()}`);
       return url ? head.replace('<div class="type-icon', `<div${iconAttrs} class="clickable type-icon`) : head;
     }
     this._uid ??= ++imUid;
     const pill = `<span class="chip ${cls}${chip.entity ? " clickable" : ""}"${moreInfo(chip.entity)} title="${esc(chip.text)}" aria-label="${esc(chip.text)}"><span class="dot"></span><span class="chip-text">${esc(chip.text)}</span></span>`;
     return `<div class="banner${imIsNight(this._hass, c) ? " night" : ""}">${imSceneSvg(s.status, s.usage, this._uid)}<div class="im-ground" aria-hidden="true"></div>
-      <div class="htext"><div class="type-icon ${cls}${url ? " clickable" : ""}"${iconAttrs}>${svgIcon(ICONS.immich)}</div>
+      <div class="htext"><div class="type-icon ${cls}${url ? " clickable" : ""}"${iconAttrs}>${svgIcon(ICONS.photos)}${imBrandBadge()}</div>
         <div class="titles"><div class="tline"><div class="name">${esc(title)}</div>${pill}</div>${sub ? `<div class="sub">${esc(sub)}</div>` : ""}</div></div>${this._zoomButton()}</div>`;
   }
 

@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { mockData } from "../scripts/mock-states.mjs";
 import { load } from "./load.mjs";
 
-const im = load({ names: ["toBytes", "fmtSize", "resolve", "serverState", "STRINGS", "LANGUAGES"] });
+const im = load({ names: ["toBytes", "fmtSize", "resolve", "serverState", "imServerDevices", "STRINGS", "LANGUAGES"] });
 const ImmichCard = im.element("immich-card");
 const ImmichMiniCard = im.element("immich-mini-card");
 const same = (a, b, msg) => assert.deepEqual(JSON.parse(JSON.stringify(a)), JSON.parse(JSON.stringify(b)), msg);
@@ -85,6 +85,28 @@ test("the disk is completed from what the integration gives", () => {
   const s = im.serverState(hass, im.resolve(hass, {}));
   assert.ok(Math.abs(s.used / 1024 ** 3 - 1584.69) < 0.01);
   assert.ok(Math.abs(s.usage - 42.54) < 0.01);
+});
+
+test("a disk known only by its size has no usage: no 0 %, no status from it", () => {
+  const hass = makeHass("full");
+  for (const id of ["sensor.photos_disque_utilise", "sensor.photos_disque_disponible", "sensor.photos_utilisation_du_disque"]) delete hass.states[id];
+  const s = im.serverState(hass, im.resolve(hass, {}));
+  assert.equal(s.usage, null);
+  assert.equal(s.status, "ok");
+});
+
+test("the critical level is never below the warning level", () => {
+  const hass = makeHass("full");
+  assert.equal(im.serverState(hass, im.resolve(hass, {}), { warning: 95, critical: 50 }).status, "ok");
+});
+
+test("two user accounts on the same server make one server", () => {
+  const hass = makeHass();
+  const [devId] = Object.keys(hass.devices);
+  hass.devices = { ...hass.devices, other: { ...hass.devices[devId], id: "other", configuration_url: `${hass.devices[devId].configuration_url}/` } };
+  const extra = Object.fromEntries(Object.entries(hass.entities).filter(([, e]) => e.device_id === devId).map(([id, e]) => [`${id}_2`, { ...e, entity_id: `${id}_2`, device_id: "other" }]));
+  hass.entities = { ...hass.entities, ...extra };
+  assert.equal(im.imServerDevices(hass).length, 1);
 });
 
 test("full card: counts, disk, version", async () => {

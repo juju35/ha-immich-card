@@ -7,7 +7,7 @@ export default {
   st_offline: "Offline",
   update_to: "{version} beschikbaar",
   unreachable: "Server onbereikbaar",
-  n_items: "{n} herinneringen",
+  n_items: "{n} foto's en video's",
   memories: "foto's en video's",
   n_photos: "{n} foto's",
   n_videos: "{n} video's",

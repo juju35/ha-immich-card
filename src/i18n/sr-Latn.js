@@ -7,7 +7,7 @@ export default {
   st_offline: "Van mreže",
   update_to: "Dostupna je {version}",
   unreachable: "Server nije dostupan",
-  n_items: "{n} sećanja",
+  n_items: "{n} fotografije i video snimci",
   memories: "fotografije i video snimci",
   n_photos: "{n} fotografija",
   n_videos: "{n} video snimaka",

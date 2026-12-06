@@ -7,7 +7,7 @@ export default {
   st_offline: "Offline",
   update_to: "{version} elérhető",
   unreachable: "A szerver nem érhető el",
-  n_items: "{n} emlék",
+  n_items: "{n} fotók és videók",
   memories: "fotók és videók",
   n_photos: "{n} fotó",
   n_videos: "{n} videó",

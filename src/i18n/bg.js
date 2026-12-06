@@ -7,7 +7,7 @@ export default {
   st_offline: "Офлайн",
   update_to: "Налична е {version}",
   unreachable: "Сървърът е недостъпен",
-  n_items: "{n} спомена",
+  n_items: "{n} снимки и видеа",
   memories: "снимки и видеа",
   n_photos: "{n} снимки",
   n_videos: "{n} видеа",

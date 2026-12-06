@@ -7,7 +7,7 @@ export default {
   st_offline: "Offline",
   update_to: "{version} disponibilă",
   unreachable: "Server inaccesibil",
-  n_items: "{n} amintiri",
+  n_items: "{n} fotografii și videoclipuri",
   memories: "fotografii și videoclipuri",
   n_photos: "{n} fotografii",
   n_videos: "{n} videoclipuri",

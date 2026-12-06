@@ -7,7 +7,7 @@ export default {
   st_offline: "Offline",
   update_to: "Dostupná {version}",
   unreachable: "Server je nedostupný",
-  n_items: "Spomienky: {n}",
+  n_items: "{n} fotky a videá",
   memories: "fotky a videá",
   n_photos: "Fotky: {n}",
   n_videos: "Videá: {n}",

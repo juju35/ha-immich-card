@@ -1,7 +1,8 @@
 // ---------------------------------------------------------------------------
 // Visual editors
 // ---------------------------------------------------------------------------
-import { PLATFORM, VERSION } from "./core.js";
+import { VERSION } from "./core.js";
+import { imServerDevices } from "./discovery.js";
 import { devName, t } from "./helpers.js";
 import { EditorBase } from "./visual-editors.js";
 import { register } from "./register.js";
@@ -30,11 +31,8 @@ export class ImmichCardEditor extends EditorBase {
 
   // The Immich servers known to Home Assistant, for the server list (several Immich entries).
   _servers() {
-    const seen = new Map();
-    for (const e of Object.values(this._hass?.entities || {})) {
-      if (e.platform === PLATFORM && e.device_id && !seen.has(e.device_id)) seen.set(e.device_id, devName(this._hass.devices?.[e.device_id]) || "Immich");
-    }
-    return [...seen].map(([value, label]) => ({ value, label }));
+    if (!this._hass?.entities) return [];
+    return imServerDevices(this._hass).map(({ device_id, d }) => ({ value: device_id, label: devName(d) || "Immich" }));
   }
 
   _schemaKey() {
