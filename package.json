@@ -1,6 +1,6 @@
 {
   "name": "ha-immich-card",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Lovelace cards for Home Assistant: your Immich photo and video server, with its photos, videos, disk space, version and update.",
   "private": true,
   "type": "module",
