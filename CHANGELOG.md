@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0 - 2026-12-22
+
+### Features
+- The illustrated header is redrawn as a gallery wall: framed photos, prints pegged on a string, and a sideboard with a camera, books and a plant, day and night.
+- The Immich server stands on the sideboard, clear of the text on a narrow card too, with its petals, its light and its disk gauge. The slideshow, the update, high disk, full disk and offline states are kept.
+- The picture fades in right of the text, whatever the length of the title and the width of the card.
+
 ## 1.0.2 - 2026-12-12
 
 ### Fixes

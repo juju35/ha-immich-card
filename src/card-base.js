@@ -180,6 +180,7 @@ export class CardBase extends HTMLElement {
         else s.removeAttribute("title");
       }
     }
+    fitScene(this.shadowRoot, ".htext :is(.name, .sub, .chip)", 0.5);
   }
 
   connectedCallback() {
