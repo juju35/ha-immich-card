@@ -33,7 +33,7 @@ The server is **discovered automatically** from the Home Assistant entity and de
 - **Summary**, as on the other cards: an illustration of fanned prints with the status, the total of photos and videos, each count, the disk use and the update waiting
 - **Storage**: one bar split into photos, videos, the rest of the used space and the free space, with its legend
 - **Server**: the installed version, up to date or the version waiting, an **Update** button when the update entity can install (`update.install`), the release notes otherwise; a row that opens the web interface
-- **Illustrated header** (90 px, full and mini card): a gallery wall with a slideshow frame, a portrait, a video and the Immich server with its disk gauge, in the server's status: a mark that bobs when an update waits, amber or red when the disk fills, a blinking red mark and grey pictures when offline; night version with a dark Home Assistant theme, `illustration: false` for the classic header with its status chip
+- **Illustrated header** (90 px, full and mini card): a gallery wall with a slideshow frame, portraits, a video and prints on a string, and a sideboard with a camera and the Immich server with its disk gauge, in the server's status: a mark that bobs when an update waits, amber or red when the disk fills, a blinking red mark and a grey room when offline; night version with a dark Home Assistant theme, `illustration: false` for the classic header with its status chip
 - Header icon in a round badge, in the colour of the status; it opens Immich (the address known by the integration, or `url`)
 - Collapsible sections, folded back to their default by a click elsewhere on the page
 - Click a count, the disk or the version to open its Home Assistant history (more-info dialog)
