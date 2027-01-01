@@ -142,6 +142,7 @@ zoom: true
 |---|---|---|---|
 | `title` | both | The server's name | Card title |
 | `illustration` | both | `true` | Illustrated header (gallery wall and server in the status); `false`: classic header with the status chip |
+| `animations` | both | `true` | The animations and the transitions: `false` stops everything that moves in this card, as the reduced motion setting of the system does for all of them |
 | `illustration_theme` | both | `auto` | Day or night picture: `auto` (follows the Home Assistant theme: night with a dark theme, day with a light theme), `day` or `night` |
 | `show_title` | both | `true` | Show the title in the header |
 | `show_subtitle` | both | `true` | Show the subtitle (photos and videos, version) |
